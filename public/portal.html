@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Nexral Schoolz — School Automation &amp; Management Portal</title>
+  <!-- Tailwind CSS (precompiled) -->
+  <link rel="stylesheet" href="/portal-tailwind.css?v=2" />
+  <link rel="stylesheet" href="/portal-theme.css?v=7" />
+  <link rel="stylesheet" href="/nexral-entrance.css?v=12" />
+  <link rel="preload" as="image" href="/entrance-school.webp" fetchpriority="high" />
+  <script>
+    // An empty or non-JSON body (e.g. a server error page) must never throw
+    // "Unexpected end of JSON input"; resolve to an error object instead.
+    (function () {
+      const nativeJson = Response.prototype.json;
+      Response.prototype.json = async function () {
+        const text = await this.text();
+        if (!text) return { error: this.ok ? 'The server returned an empty response.' : 'The server is unavailable right now. Please try again.' };
+        try { return JSON.parse(text); }
+        catch (e) { return { error: 'The server returned an unexpected response. Please try again.' }; }
+      };
+    })();
+    (function () {
+      window.gm_authFailure = function () {
+        window.dispatchEvent(new CustomEvent('gmp-quota-exceeded'));
+      };
+      const origError = console.error;
+      console.error = function (...args) {
+        origError.apply(console, args);
+        const msg = args.map((a) => String(a)).join(' ');
+        if (msg.includes('OverQuotaMapError') || msg.includes('QuotaExceededError')) {
+          window.dispatchEvent(new CustomEvent('gmp-quota-exceeded'));
+        }
+      };
+      window.addEventListener('gmp-quota-exceeded', function () {
+        const banner = document.getElementById('gmp-quota-banner');
+        if (banner) banner.classList.remove('hidden');
+      });
+    })();
+  </script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #050b24;
+      color: #0F172A;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .floating-group { position: relative; }
+    .floating-label {
+      position: absolute;
+      top: -9px;
+      left: 12px;
+      background: #FFFFFF;
+      padding: 0 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+      z-index: 10;
+    }
+    .floating-input {
+      width: 100%;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 14px;
+      color: #0F172A;
+      background: #FFFFFF;
+      transition: all 0.2s ease;
+    }
+    .floating-input:focus {
+      outline: none;
+      border-color: #1A73E8;
+      box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.14);
+    }
+    .floating-input::placeholder { color: #94A3B8; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in {
+      animation: fadeSlideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    #app.no-anim .animate-in {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Google Maps Platform Quota Warning Banner (persists across renders) -->
+  <div id="gmp-quota-banner" class="hidden bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
+    <span>
+      Google Maps Platform quota reached. If you are the app owner, visit
+      <a
+        href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="underline font-semibold text-amber-950 hover:text-amber-800"
+      >
+        maps developer site
+      </a>
+      for instructions to update your account.
+    </span>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Universal Modal Container -->
+  <div id="modal-root" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-0 sm:p-4"></div>
+
+  <!-- Main App Root -->
+  <div id="app" class="flex-1 flex flex-col"></div>
+
+  <script src="/lucide-subset.js?v=2"></script>
+  <script src="/portal-services.js?v=2"></script>
+  <script src="/portal-router.js?v=2"></script>
+  <script src="/portal-dashboards.js?v=2"></script>
+  <script src="/portal-app.js?v=4"></script>
+  <script src="/nexral-entrance.js?v=5"></script>
+  <script src="/portal-features.js?v=2"></script>
+</body>
+</html>
